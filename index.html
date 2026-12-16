@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Paglu's Universe ✦ Happy Birthday</title>
+<meta name="description" content="A little universe, made just for Paglu. Seven stars, seven pieces of my heart — and one secret letter waiting at the end of the galaxy." />
+<meta name="theme-color" content="#090516" />
+<!-- Open Graph (pretty preview when you share the link on WhatsApp etc.) -->
+<meta property="og:title" content="Paglu's Universe ✦" />
+<meta property="og:description" content="A little universe, made just for you." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   PAGLU'S UNIVERSE — styles
+   Palette: #090516 bg · #130B2B deep · #7C3AED violet ·
+            #C4B5FD lavender · #F0ABFC pink · #F9D78B gold
+   ============================================================ */
+:root{
+  --bg:#090516; --deep:#130B2B; --violet:#7C3AED; --lav:#C4B5FD;
+  --pink:#F0ABFC; --gold:#F9D78B; --white:#fff;
+  --ink:#EDE9FE; --muted:#B9AED6;
+  --glass:rgba(35,22,68,.55); --line:rgba(196,181,253,.28);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.6}
+::selection{background:var(--violet);color:#fff}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* ---------- Cosmic backdrop ---------- */
+#starCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nebula{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.55}
+.nebula.n1{width:55vmax;height:55vmax;top:-22vmax;left:-18vmax;background:radial-gradient(circle,#4C1D95 0%,transparent 65%)}
+.nebula.n2{width:48vmax;height:48vmax;bottom:-20vmax;right:-16vmax;background:radial-gradient(circle,#6D28D9 0%,transparent 65%)}
+.nebula.n3{width:34vmax;height:34vmax;top:38%;right:-14vmax;background:radial-gradient(circle,#A21CAF 0%,transparent 65%);opacity:.30}
+main,footer{position:relative;z-index:2}
+
+/* ---------- Music toggle ---------- */
+#musicBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;align-items:center;gap:10px;padding:10px 16px 10px 13px;border-radius:999px;
+  background:rgba(19,11,43,.78);border:1px solid var(--line);color:var(--lav);
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(10px);
+  box-shadow:0 8px 30px rgba(0,0,0,.5);transition:.3s}
+#musicBtn:hover{border-color:var(--pink);color:#fff}
+#musicBtn .bars{display:flex;gap:3px;align-items:flex-end;height:14px}
+#musicBtn .bars i{width:3px;height:5px;background:var(--lav);border-radius:2px;transition:.3s}
+#musicBtn.playing .bars i{background:var(--gold);animation:eq 1s ease-in-out infinite}
+#musicBtn.playing .bars i:nth-child(2){animation-delay:.25s}
+#musicBtn.playing .bars i:nth-child(3){animation-delay:.5s}
+@keyframes eq{0%,100%{height:5px}50%{height:14px}}
+
+/* ---------- Shared ---------- */
+section{padding:110px 22px;max-width:1080px;margin:0 auto}
+.eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:.68rem;color:var(--gold);text-align:center}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3.2rem);text-align:center;line-height:1.15;margin:14px 0 10px;
+  text-shadow:0 0 34px rgba(167,139,250,.55)}
+.sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 8px;font-size:1.02rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;border:none;border-radius:999px;padding:16px 34px;
+  font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:#fff;
+  background:linear-gradient(135deg,var(--violet),#9333EA 55%,#C026D3);
+  box-shadow:0 0 0 1px rgba(240,171,252,.35) inset,0 10px 40px rgba(124,58,237,.55);
+  transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 0 1px rgba(240,171,252,.6) inset,0 16px 54px rgba(147,51,234,.75)}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--lav);box-shadow:none}
+.btn.ghost:hover{color:#fff;border-color:var(--gold)}
+
+/* ---------- SECTION 1 · Hero ---------- */
+#home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:70px 22px 90px;max-width:none;position:relative}
+.hero-kicker{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,4vw,1.6rem);color:var(--lav);
+  letter-spacing:.06em;opacity:0;animation:fadeUp 1.6s ease .8s forwards}
+.hero-name{font-family:var(--serif);font-weight:600;font-size:clamp(3.6rem,15vw,7.5rem);line-height:1.05;margin:8px 0 4px;
+  background:linear-gradient(180deg,#fff 30%,var(--lav) 65%,var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(167,139,250,.65));
+  opacity:0;animation:fadeUp 1.6s ease 2s forwards}
+.hero-name .spark{display:inline-block;animation:twinkle 2.6s ease-in-out 3.6s infinite;color:var(--gold);
+  -webkit-text-fill-color:var(--gold);font-size:.5em;vertical-align:top}
+@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.hero-line{max-width:520px;color:var(--muted);font-size:clamp(1rem,3.4vw,1.18rem);
+  opacity:0;animation:fadeUp 1.6s ease 3.2s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#enterBtn{margin-top:44px;opacity:0;animation:fadeUp 1.4s ease 4.2s forwards,pulseGlow 3s ease-in-out 5.6s infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 1px rgba(240,171,252,.35) inset,0 10px 40px rgba(124,58,237,.55)}
+  50%{box-shadow:0 0 0 1px rgba(240,171,252,.7) inset,0 10px 62px rgba(192,38,211,.8)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);
+  font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:0;animation:fadeUp 1.4s ease 5s forwards}
+.scroll-hint::after{content:"";display:block;width:1px;height:38px;margin:8px auto 0;
+  background:linear-gradient(var(--lav),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Planet with orbital rings */
+.planet-wrap{position:relative;width:min(240px,56vw);aspect-ratio:1;margin:36px auto 6px;
+  opacity:0;animation:fadeUp 1.8s ease 2.6s forwards}
+.planet{position:absolute;inset:18%;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#F5D0FE 0%,#C084FC 26%,#7C3AED 52%,#2E1065 82%,#130B2B 100%);
+  box-shadow:0 0 60px rgba(147,51,234,.65),inset -18px -14px 40px rgba(9,5,22,.75)}
+.planet::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 68% 62%,rgba(249,215,139,.35),transparent 42%),
+             radial-gradient(circle at 26% 70%,rgba(255,255,255,.28),transparent 30%)}
+.ring{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+.ring.r1{width:118%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(-14deg);
+  border:1.5px solid rgba(196,181,253,.55);box-shadow:0 0 14px rgba(240,171,252,.35)}
+.ring.r2{width:138%;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-14deg);
+  border:1px dashed rgba(249,215,139,.4);animation:spinRing 26s linear infinite}
+@keyframes spinRing{from{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-14deg) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-14deg) rotate(360deg)}}
+.orbit{position:absolute;inset:2%;animation:orbitSpin 14s linear infinite}
+.orbit .moon{position:absolute;top:0;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--gold) 60%,#B45309);
+  box-shadow:0 0 16px rgba(249,215,139,.9)}
+.orbit.o2{inset:-4%;animation-duration:24s;animation-direction:reverse}
+.orbit.o2 .moon{width:8px;height:8px;background:radial-gradient(circle at 35% 30%,#fff,var(--pink) 60%,#86198F);
+  box-shadow:0 0 14px rgba(240,171,252,.9)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+
+/* ---------- SECTION 2 · Galaxy / constellation ---------- */
+.progress-wrap{text-align:center;margin:26px auto 6px}
+.progress-label{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--lav)}
+.progress-label b{color:var(--gold);font-weight:500}
+.dots{display:flex;gap:9px;justify-content:center;margin-top:12px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--lav);transition:.5s}
+.dots i.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px rgba(249,215,139,.9)}
+#constellation{position:relative;width:min(920px,100%);height:min(560px,118vw);margin:26px auto 0;
+  border-radius:28px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,rgba(76,29,149,.38),rgba(19,11,43,.35) 70%);
+  box-shadow:inset 0 0 80px rgba(9,5,22,.8),0 24px 70px rgba(0,0,0,.45)}
+#constellation svg{position:absolute;inset:0;width:100%;height:100%}
+#constellation svg path{fill:none;stroke:rgba(196,181,253,.5);stroke-width:.35;stroke-dasharray:1.6 1.4;
+  animation:dashMove 30s linear infinite}
+@keyframes dashMove{to{stroke-dashoffset:-300}}
+.star-btn{position:absolute;transform:translate(-50%,-50%);background:none;border:none;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;z-index:3;-webkit-tap-highlight-color:transparent}
+.star-btn .core{position:relative;width:20px;height:20px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff,var(--gold) 55%,#D97706);
+  box-shadow:0 0 18px 4px rgba(249,215,139,.85),0 0 44px 12px rgba(240,171,252,.4);transition:.4s}
+.star-btn .core::before,.star-btn .core::after{content:"";position:absolute;left:50%;top:50%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translate(-50%,-50%)}
+.star-btn .core::before{width:52px;height:2px}.star-btn .core::after{width:2px;height:52px}
+.star-btn .label{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--lav);
+  text-shadow:0 1px 8px #000;white-space:nowrap;transition:.4s}
+.star-btn:hover .core,.star-btn:focus-visible .core{transform:scale(1.3)}
+.star-btn .core{animation:starPulse 2.8s ease-in-out infinite}
+@keyframes starPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+.star-btn.opened .core{background:radial-gradient(circle at 38% 32%,#fff,var(--pink) 55%,#A21CAF);
+  box-shadow:0 0 14px 3px rgba(240,171,252,.8);animation:none}
+.star-btn.opened .label{color:var(--pink)}
+.star-btn.opened .check{opacity:1}
+.star-btn .check{opacity:0;transition:.4s;font-size:.55rem;color:var(--gold);letter-spacing:.2em}
+#galaxy.locked-hint .star-btn{animation:none}
+.galaxy-foot{text-align:center;color:var(--muted);font-size:.88rem;margin-top:16px;min-height:1.4em}
+.galaxy-foot b{color:var(--gold);font-weight:500}
+
+/* ---------- Modal ---------- */
+.modal-back{position:fixed;inset:0;z-index:80;background:rgba(6,3,16,.78);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .45s}
+.modal-back.show{opacity:1;pointer-events:auto}
+.modal{width:min(480px,100%);max-height:88svh;overflow:auto;border-radius:26px;padding:38px 32px 30px;text-align:center;
+  background:linear-gradient(165deg,rgba(76,29,149,.85),rgba(19,11,43,.96) 60%);
+  border:1px solid rgba(240,171,252,.4);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 60px rgba(124,58,237,.45);
+  transform:translateY(28px) scale(.96);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.modal-back.show .modal{transform:none}
+.modal .m-star{font-size:2rem;color:var(--gold);text-shadow:0 0 22px rgba(249,215,139,.9);animation:twinkle 2.4s ease-in-out infinite}
+.modal .m-count{letter-spacing:.34em;text-transform:uppercase;font-size:.62rem;color:var(--lav);margin:8px 0 4px}
+.modal h3{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1.15;margin-bottom:12px}
+.modal p{color:#E9E4FF;font-size:1.05rem;white-space:pre-line}
+.modal .m-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.modal .m-actions .btn{padding:12px 24px;font-size:.7rem}
+
+/* ---------- SECTION 3 · Memories ---------- */
+#memories .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:42px}
+.frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(196,181,253,.35);
+  box-shadow:0 14px 44px rgba(0,0,0,.5),0 0 0 rgba(167,139,250,0);aspect-ratio:4/5;background:var(--deep);
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.frame:hover,.frame:focus-within{transform:translateY(-6px) scale(1.015);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 34px rgba(139,92,246,.55);border-color:rgba(240,171,252,.65)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.frame:hover img{transform:scale(1.07)}
+.frame .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;text-align:center;
+  background:linear-gradient(transparent,rgba(9,5,22,.88));font-family:var(--serif);font-style:italic;
+  font-size:1.12rem;color:#F3EEFF}
+.frame .cap small{display:block;font-family:var(--sans);font-style:normal;font-size:.64rem;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.replace-btn{position:absolute;top:10px;right:10px;z-index:4;border:1px solid rgba(255,255,255,.35);
+  background:rgba(9,5,22,.55);color:#fff;border-radius:999px;padding:7px 13px;font-size:.62rem;
+  letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(6px);transition:.3s;opacity:.85}
+.replace-btn:hover{background:rgba(124,58,237,.8);opacity:1}
+.mem-note{text-align:center;color:var(--muted);font-size:.82rem;margin-top:20px}
+
+/* ---------- SECTION 4 · Secret letter ---------- */
+#letterCard{max-width:640px;margin:44px auto 0;border-radius:28px;padding:46px 34px;text-align:center;
+  border:1px solid var(--line);background:var(--glass);position:relative;transition:.6s}
+#letterCard.unlocked{border-color:rgba(249,215,139,.55);box-shadow:0 0 54px rgba(139,92,246,.35),0 24px 70px rgba(0,0,0,.5)}
+.lock-icon{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,rgba(124,58,237,.5),rgba(19,11,43,.9));
+  box-shadow:0 0 30px rgba(124,58,237,.4)}
+#letterCard.unlocked .lock-icon{border-color:rgba(249,215,139,.6);animation:unlockPop .8s cubic-bezier(.22,1.4,.36,1)}
+@keyframes unlockPop{0%{transform:scale(.6) rotate(-10deg)}100%{transform:none}}
+#letterCard h3{font-family:var(--serif);font-weight:600;font-size:1.9rem;margin-bottom:10px}
+#letterCard p{color:var(--muted)}
+#letterBody{display:none;margin-top:8px;text-align:left}
+#letterBody.show{display:block;animation:letterIn 1.2s ease both}
+@keyframes letterIn{from{opacity:0;transform:translateY(24px) rotateX(12deg)}to{opacity:1;transform:none}}
+#letterBody .paper{background:linear-gradient(170deg,#2A175C,#17102F);border:1px solid rgba(249,215,139,.35);
+  border-radius:18px;padding:34px 30px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+#letterBody .paper p{color:#EFE9FF;font-family:var(--serif);font-size:1.22rem;line-height:1.65;margin-bottom:14px}
+#letterBody .paper p:last-child{margin-bottom:0}
+#letterBody .sign{text-align:right;font-style:italic;color:var(--gold);font-size:1.3rem}
+#finalBtnWrap{display:none;margin-top:34px;text-align:center}
+#finalBtnWrap.show{display:block;animation:fadeUp 1s ease both}
+.envelope-hint{margin-top:18px}.envelope-hint .btn{margin-top:6px}
+
+/* ---------- SECTION 5 · Final surprise overlay ---------- */
+#finale{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:28px;background:radial-gradient(ellipse at 50% 45%,rgba(59,26,122,.82),rgba(9,5,22,.97) 72%);
+  opacity:0;pointer-events:none;transition:opacity 1.1s ease;overflow:hidden}
+#finale.show{opacity:1;pointer-events:auto}
+#finale .f-star{position:absolute;color:#fff;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+#finale .f-line{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,6.4vw,3.1rem);line-height:1.3;
+  opacity:0;transform:translateY(20px);max-width:760px}
+#finale.show .f-line{animation:fadeUp 1.6s ease forwards}
+#finale .l1{animation-delay:.7s!important}
+#finale .l2{animation-delay:2.4s!important;color:var(--gold);text-shadow:0 0 34px rgba(249,215,139,.65)}
+#finale .l3{animation-delay:4.4s!important;font-size:clamp(1.25rem,4.4vw,1.9rem);font-style:italic;color:var(--lav);margin-top:26px}
+#finale .f-motto{margin-top:34px;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);
+  opacity:0;max-width:560px;line-height:2}
+#finale.show .f-motto{animation:fadeUp 1.6s ease 5.8s forwards}
+#finale .f-actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0}
+#finale.show .f-actions{animation:fadeUp 1.4s ease 6.8s forwards}
+.burst{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:5}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:70px 24px 110px;color:var(--muted)}
+footer .motto{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,4vw,1.5rem);color:var(--lav);max-width:620px;margin:0 auto 16px}
+footer .tiny{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase}
+
+/* ---------- Responsive ---------- */
+@media (min-width:760px){
+  #memories .grid{grid-template-columns:repeat(4,1fr);gap:20px}
+  .frame:nth-child(odd){transform:translateY(16px)}
+  .frame:nth-child(odd):hover{transform:translateY(10px) scale(1.015)}
+}
+@media (max-width:420px){
+  section{padding:84px 18px}
+  .star-btn{padding:10px}
+  .star-btn .label{font-size:.54rem}
+  #letterBody .paper{padding:26px 20px}
+}
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .hero-kicker,.hero-name,.hero-line,.planet-wrap,#enterBtn,.scroll-hint{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<canvas id="starCanvas" aria-hidden="true"></canvas>
+<div class="nebula n1" aria-hidden="true"></div>
+<div class="nebula n2" aria-hidden="true"></div>
+<div class="nebula n3" aria-hidden="true"></div>
+
+<!-- Music toggle (never autoplays sound — starts only on tap) -->
+<button id="musicBtn" aria-pressed="false" aria-label="Play background music">
+  <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="musicLabel">Play music</span>
+</button>
+
+<main>
+  <!-- ============ SECTION 1 · CINEMATIC INTRODUCTION ============ -->
+  <section id="home">
+    <p class="hero-kicker">A little universe, made just for you.</p>
+    <h1 class="hero-name">Paglu <span class="spark" aria-hidden="true">✦</span></h1>
+    <p class="hero-line">Somewhere between a million stars and endless galaxies, there is one universe that feels like home.</p>
+
+    <div class="planet-wrap" aria-hidden="true">
+      <div class="orbit"><div class="moon"></div></div>
+      <div class="orbit o2"><div class="moon"></div></div>
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="planet"></div>
+    </div>
+
+    <button class="btn" id="enterBtn">Enter your universe ✧</button>
+    <div class="scroll-hint" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- ============ SECTION 2 · THE GALAXY ============ -->
+  <section id="galaxy">
+    <div class="reveal">
+      <p class="eyebrow">✦ The Galaxy ✦</p>
+      <h2>Seven stars. Seven little things.</h2>
+      <p class="sub">Tap each glowing star. I left a little piece of my heart in every one.</p>
+    </div>
+
+    <div class="progress-wrap reveal" aria-live="polite">
+      <p class="progress-label"><b id="progressCount">0</b> of 7 stars discovered</p>
+      <div class="dots" id="progressDots" aria-hidden="true"></div>
+    </div>
+
+    <div id="constellation" class="reveal" role="group" aria-label="Interactive constellation with seven stars">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path id="constPath" d="" />
+      </svg>
+      <!-- Star buttons are created by script.js from CONFIG.starsPositions -->
+    </div>
+    <p class="galaxy-foot" id="galaxyFoot">Find all seven stars to unlock something special below…</p>
+  </section>
+
+  <!-- ============ SECTION 3 · OUR MEMORIES ============ -->
+  <section id="memories">
+    <div class="reveal">
+      <p class="eyebrow">✦ Our Memories</p>
+      <h2>Little snapshots of us.</h2>
+      <p class="sub">Every picture is a small galaxy of its own — these are a few of my favourite places in the universe.</p>
+    </div>
+    <div class="grid reveal" id="photoGrid"><!-- photos rendered by script from CONFIG.photos --></div>
+    <p class="mem-note reveal">Tap “Replace photo” on any frame to put your own picture there — it stays on this device.</p>
+  </section>
+
+  <!-- ============ SECTION 4 · SECRET LETTER ============ -->
+  <section id="letter">
+    <div class="reveal">
+      <p class="eyebrow">✦ Sealed With Love</p>
+      <h2>A secret letter, just for you.</h2>
+    </div>
+
+    <div id="letterCard" class="reveal">
+      <div class="lock-icon" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F9D78B" stroke-width="1.6" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="10" rx="2.5"/><path id="lockShackle" d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          <circle id="lockDot" cx="12" cy="15" r="1.6" fill="#F9D78B" stroke="none"/>
+        </svg>
+      </div>
+      <h3 id="letterHeading">This letter is locked</h3>
+      <p id="letterStatus">Find all seven stars above to unlock your secret letter.</p>
+
+      <div class="envelope-hint" id="openLetterWrap" style="display:none">
+        <button class="btn" id="openLetterBtn">Open your secret letter 💌</button>
+      </div>
+
+      <!-- Letter text is injected by script ONLY after unlock — never present in the page before that -->
+      <div id="letterBody"><div class="paper" id="letterPaper"></div></div>
+    </div>
+
+    <!-- ============ SECTION 5 · FINAL SURPRISE (trigger) ============ -->
+    <div id="finalBtnWrap">
+      <button class="btn" id="finalBtn">Open your final surprise ✨</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="motto">“Out of all the places in this endless universe, my favourite place is wherever you are.”</p>
+  <p class="tiny">Paglu's Universe ✦ Made with all my heart</p>
+</footer>
+
+<!-- ============ Star message modal ============ -->
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="m-star" aria-hidden="true">✦</div>
+    <p class="m-count" id="modalCount">Star 1 of 7</p>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="m-actions">
+      <button class="btn ghost" id="modalClose">Close</button>
+      <button class="btn" id="modalNext">Next star →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SECTION 5 · FINAL SURPRISE overlay ============ -->
+<div id="finale" role="dialog" aria-modal="true" aria-label="Final surprise">
+  <p class="f-line l1" id="finaleLine1"></p>
+  <p class="f-line l2" id="finaleLine2"></p>
+  <p class="f-line l3" id="finaleLine3"></p>
+  <p class="f-motto" id="finaleMotto"></p>
+  <div class="f-actions">
+    <button class="btn" id="finaleReplay">Replay ✨</button>
+    <button class="btn ghost" id="finaleClose">Return to the universe</button>
+  </div>
+</div>
+
+<input type="file" id="photoInput" accept="image/*" hidden aria-hidden="true" />
+
+<script>
+"use strict";
+/* =====================================================================
+   ✦✦  PAGLU'S UNIVERSE — EDIT EVERYTHING PERSONAL HERE  ✦✦
+   Change the words, photos and song below. Nothing else to touch.
+   See README.md for the full guide.
+   ===================================================================== */
+const CONFIG = {
+
+  /* ---- 1 · HER NAME ---- */
+  herName: "Paglu",
+
+  /* ---- 2 · THE SEVEN STARS ---------------------------------------
+     One message per star. Write yours, keep the headings if you like.
+     ⚠ Please replace the [bracketed] placeholders with REAL words
+        and memories — nothing here was invented for you.            */
+  stars: [
+    { label: "A reason", title: "Why I love you",
+      text: "EDIT ME — I love you for a thousand little reasons. Start with the truest one: the way you make ordinary days feel like magic. [Add your own reason here.]" },
+    { label: "A memory", title: "A favourite moment",
+      text: "[Your favourite memory with her goes here — where you were, what she said, why that moment still lives in you. Replace this placeholder with the real story.]" },
+    { label: "Your magic", title: "What makes you special",
+      text: "EDIT ME — You have this rare magic: you can walk into a room and quietly make it warmer. The universe is measurably kinder with you in it. [Make this more personal.]" },
+    { label: "A secret", title: "Something I don't usually say",
+      text: "EDIT ME — A secret, just between us: [say the thing you rarely say out loud — how much she means to you, what you feel, what you're grateful for.]" },
+    { label: "A promise", title: "Something I promise you",
+      text: "EDIT ME — I promise to keep choosing us. To listen, to laugh with you, to stand beside you on the loud days and the quiet ones. This one is written in starlight, so it holds. [Personalise it.]" },
+    { label: "A wish", title: "What I wish for your future",
+      text: "EDIT ME — I wish your year ahead is full of soft mornings, big dreams coming true, and a thousand reasons to smile. And I wish I get to witness as many of them as possible. [Add your real wish.]" },
+    { label: "Always", title: "Always",
+      text: "EDIT ME — Out of every star in this sky, every version of every future — in every one of them, I find my way back to you. Always. [End with your truest line.]" },
+  ],
+
+  /* Constellation layout (percentages of the star map). No need to touch. */
+  starsPositions: [
+    { x: 16, y: 58 }, { x: 31, y: 30 }, { x: 50, y: 16 }, { x: 69, y: 24 },
+    { x: 84, y: 46 }, { x: 67, y: 72 }, { x: 41, y: 80 },
+  ],
+
+  /* ---- 3 · PHOTOS --------------------------------------------------
+     Paste your own photo links (or base64) here to replace the demo
+     star pictures. Captions are editable too. To host a photo free,
+     upload it to the same GitHub/Netlify folder as index.html and use
+     its file name, e.g. src: "photo1.jpg".                          */
+  photos: [
+    { src: "photos/photo1.jpg", caption: "Just us.", date: "✦" },
+    { src: "photos/photo2.jpg", caption: "My favourite view.", date: "✦" },
+    { src: "photos/photo3.jpg", caption: "That smile.", date: "✦" },
+    { src: "photos/photo4.jpg", caption: "Home is wherever you are.", date: "✦" },
+  ],
+
+  /* ---- 4 · THE SECRET LETTER (paragraphs, one per line) ---- */
+  letter: [
+    "Happy birthday, my favourite person.",
+    "I hope you never forget how loved, precious and special you are.",
+    "I may not always find the perfect words, but I will keep trying to show you how much you mean to me.",
+    "I hope life gives you a thousand reasons to smile, and I hope I get to be there for many of them.",
+    "With all my love, always. ❤️",
+  ],
+  letterSignOff: "— forever yours",
+
+  /* ---- 5 · THE FINAL SURPRISE ---- */
+  finale: {
+    line1: "A universe can be endless...",
+    line2: "But my choice will always be you. ❤️",
+    line3: "Happy Birthday, Paglu. You are my favourite part of this universe.",
+    motto: "“Out of all the places in this endless universe, my favourite place is wherever you are.”",
+  },
+
+  /* ---- 6 · BACKGROUND MUSIC ---------------------------------------
+     • Leave musicUrl empty ("") → soft ambient tones generated in the
+       browser (no file needed, always works).
+     • Or paste a link to a romantic song you have the rights to use,
+       e.g. "our-song.mp3" (file in the same folder) or a full URL.
+       A custom song replaces the generated ambience on toggle.     */
+  musicUrl: "",
+
+  /* Motto shown in the footer */
+  motto: "“Out of all the places in this endless universe, my favourite place is wherever you are.”",
+};
+/* ====================  END OF EDITABLE CONFIG  ==================== */
+
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Persistent state (survives reloads on her phone) ---------- */
+const store = {
+  get(k, fb){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e){ return fb; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+};
+let openedStars = new Set(store.get("paglu_opened_stars", []));
+let letterOpened = store.get("paglu_letter_opened", false);
+
+/* ============================================================
+   STARFIELD CANVAS — twinkling stars + shooting stars
+   ============================================================ */
+(function starfield(){
+  const cv = $("#starCanvas"), ctx = cv.getContext("2d");
+  let W, H, stars = [], shots = [], t = 0;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const count = reducedMotion ? 70 : Math.min(220, Math.floor(W * H / 6500));
+    stars = Array.from({length: count}, () => ({
+      x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.4 + .3,
+      p: Math.random()*Math.PI*2, s: .4 + Math.random()*1.4,
+      hue: Math.random() < .12 ? "249,215,139" : (Math.random() < .3 ? "240,171,252" : "237,233,254"),
+    }));
+  }
+  resize(); addEventListener("resize", resize);
+  function spawnShot(){
+    const fromLeft = Math.random() < .5;
+    shots.push({ x: fromLeft ? Math.random()*W*.55 : W*.45+Math.random()*W*.55,
+      y: Math.random()*H*.28, vx: (fromLeft?1:-1)*(5+Math.random()*5), vy: 2.2+Math.random()*2.2, life: 1 });
+  }
+  (function loop(){
+    t += .016;
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars){
+      const a = reducedMotion ? .8 : (.35 + .65*Math.abs(Math.sin(t*s.s + s.p)));
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7);
+      ctx.fillStyle = `rgba(${s.hue},${a})`;
+      ctx.shadowColor = `rgba(${s.hue},.9)`; ctx.shadowBlur = s.r*4; ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    if (!reducedMotion && Math.random() < .0035 && shots.length < 2) spawnShot();
+    shots = shots.filter(sh => sh.life > 0);
+    for (const sh of shots){
+      sh.x += sh.vx; sh.y += sh.vy; sh.life -= .014;
+      const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx*11, sh.y - sh.vy*11);
+      grad.addColorStop(0, `rgba(255,255,255,${sh.life})`);
+      grad.addColorStop(1, "rgba(240,171,252,0)");
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.8; ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx*11, sh.y - sh.vy*11); ctx.stroke();
+    }
+    if (!reducedMotion) requestAnimationFrame(loop);
+  })();
+})();
+
+/* ============================================================
+   AMBIENT MUSIC — Web Audio pad, or your own song file
+   ============================================================ */
+const music = {
+  ctx: null, nodes: [], audio: null, playing: false,
+  ensureAudioElement(){
+    if (!CONFIG.musicUrl) return null;
+    if (!this.audio){
+      this.audio = new Audio(CONFIG.musicUrl);
+      this.audio.loop = true; this.audio.preload = "auto";
+    }
+    return this.audio;
+  },
+  startAmbience(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    if (!this.ctx) this.ctx = new AC();
+    const ctx = this.ctx;
+    if (ctx.state === "suspended") ctx.resume();
+    // Gentle Cmaj9 pad through a low-pass filter — soft, romantic, quiet.
+    const master = ctx.createGain(); master.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+    master.connect(lp); lp.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(.055, ctx.currentTime + 2.5);
+    const freqs = [130.81, 196.00, 246.94, 293.66, 392.00]; // C3 G3 B3 D4 G4
+    const oscs = freqs.map((f, i) => {
+      const o = ctx.createOscillator(); o.type = i % 2 ? "sine" : "triangle";
+      o.frequency.value = f; o.detune.value = (i - 2) * 4;
+      const g = ctx.createGain(); g.gain.value = .16;
+      const lfo = ctx.createOscillator(); lfo.frequency.value = .07 + i * .03;
+      const lg = ctx.createGain(); lg.gain.value = .07;
+      lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); lfo.start();
+      return {o, lfo};
+    });
+    // Slow sparkling arpeggio notes
+    const arpNotes = [523.25, 587.33, 659.25, 783.99, 880.00];
+    const arpTimer = setInterval(() => {
+      if (!this.playing) return;
+      const o = ctx.createOscillator(); o.type = "sine";
+      o.frequency.value = arpNotes[Math.floor(Math.random()*arpNotes.length)];
+      const g = ctx.createGain(); const n = ctx.currentTime;
+      g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(.05, n + .4);
+      g.gain.exponentialRampToValueAtTime(.0001, n + 3.2);
+      o.connect(g); g.connect(master); o.start(n); o.stop(n + 3.4);
+    }, 2600);
+    this.nodes = [{master, oscs, arpTimer}];
+    return true;
+  },
+  stopAmbience(){
+    for (const n of this.nodes){
+      n.master.gain.linearRampToValueAtTime(0, this.ctx.currentTime + .8);
+      const copy = n;
+      setTimeout(() => { copy.oscs.forEach(({o,lfo}) => { try{o.stop();lfo.stop();}catch(e){} }); clearInterval(copy.arpTimer); }, 900);
+    }
+    this.nodes = [];
+  },
+  async toggle(){
+    const btn = $("#musicBtn"), label = $("#musicLabel");
+    if (this.playing){
+      this.stopAmbience();
+      if (this.audio) this.audio.pause();
+      this.playing = false;
+    } else {
+      const custom = this.ensureAudioElement();
+      if (custom){
+        try { custom.currentTime = custom.currentTime || 0; await custom.play(); this.playing = true; }
+        catch(e){ this.playing = this.startAmbience(); }
+      } else {
+        this.playing = this.startAmbience();
+      }
+    }
+    btn.classList.toggle("playing", this.playing);
+    btn.setAttribute("aria-pressed", String(this.playing));
+    btn.setAttribute("aria-label", this.playing ? "Pause background music" : "Play background music");
+    label.textContent = this.playing ? "Playing" : "Play music";
+  },
+};
+$("#musicBtn").addEventListener("click", () => music.toggle());
+
+/* ============================================================
+   HERO — enter button smooth-scrolls to the galaxy
+   ============================================================ */
+$("#enterBtn").addEventListener("click", () =>
+  $("#galaxy").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }));
+
+/* ============================================================
+   SECTION 2 · CONSTELLATION — 7 clickable stars + modal
+   ============================================================ */
+const constellationEl = $("#constellation");
+const starButtons = [];
+(function buildConstellation(){
+  // Connecting lines (SVG path through all 7 points)
+  const pts = CONFIG.starsPositions;
+  $("#constPath").setAttribute("d",
+    "M " + pts.map(p => `${p.x} ${p.y}`).join(" L ") + " Z");
+  // Progress dots
+  $("#progressDots").innerHTML = CONFIG.stars.map(() => "<i></i>").join("");
+  // Star buttons
+  CONFIG.stars.forEach((star, i) => {
+    const p = pts[i % pts.length];
+    const b = document.createElement("button");
+    b.className = "star-btn" + (openedStars.has(i) ? " opened" : "");
+    b.style.left = p.x + "%"; b.style.top = p.y + "%";
+    b.style.animationDelay = (i * .35) + "s";
+    b.setAttribute("aria-label", `Star ${i+1}: ${star.label}. ${openedStars.has(i) ? "Opened" : "Tap to open"}`);
+    b.innerHTML = `<span class="core"></span><span class="check">✦ opened</span><span class="label">${star.label}</span>`;
+    b.addEventListener("click", () => openStar(i));
+    constellationEl.appendChild(b);
+    starButtons.push(b);
+  });
+  refreshProgress(false);
+})();
+
+function refreshProgress(scrollToLetter){
+  const n = openedStars.size;
+  $("#progressCount").textContent = n;
+  $$("#progressDots i").forEach((d, i) => d.classList.toggle("on", openedStars.has(i)));
+  const all = n === CONFIG.stars.length;
+  $("#galaxyFoot").innerHTML = all
+    ? "<b>✦ All seven stars discovered ✦</b> — your secret letter below is unlocked."
+    : `Find all seven stars to unlock something special below… <b>${CONFIG.stars.length - n} to go</b>`;
+  if (all) unlockLetter(scrollToLetter);
+}
+
+/* ---------- Modal ---------- */
+const modalBack = $("#modalBack");
+let modalIndex = 0, lastFocused = null;
+function openStar(i){
+  modalIndex = i;
+  const star = CONFIG.stars[i];
+  const isNew = !openedStars.has(i);
+  openedStars.add(i);
+  store.set("paglu_opened_stars", [...openedStars]);
+  starButtons[i].classList.add("opened");
+  starButtons[i].setAttribute("aria-label", `Star ${i+1}: ${star.label}. Opened`);
+  $("#modalCount").textContent = `Star ${i+1} of ${CONFIG.stars.length} · ${star.label}`;
+  $("#modalTitle").textContent = star.title;
+  $("#modalText").textContent = star.text;
+  $("#modalNext").textContent = openedStars.size === CONFIG.stars.length ? "To your letter ↓" : "Next star →";
+  lastFocused = document.activeElement;
+  modalBack.classList.add("show");
+  document.body.style.overflow = "hidden";
+  $("#modalClose").focus({ preventScroll: true });
+  refreshProgress(false);
+  if (isNew && openedStars.size === CONFIG.stars.length){
+    // small celebratory sparkle on the last star
+    burstAt(starButtons[i], 16);
+  }
+}
+function closeModal(){
+  modalBack.classList.remove("show");
+  document.body.style.overflow = "";
+  if (lastFocused) lastFocused.focus({ preventScroll: true });
+  if (openedStars.size === CONFIG.stars.length && !letterOpened){
+    $("#letter").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  }
+}
+$("#modalClose").addEventListener("click", closeModal);
+modalBack.addEventListener("click", e => { if (e.target === modalBack) closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && modalBack.classList.contains("show")) closeModal(); });
+$("#modalNext").addEventListener("click", () => {
+  if (openedStars.size === CONFIG.stars.length){ closeModal(); return; }
+  let nxt = (modalIndex + 1) % CONFIG.stars.length;
+  while (openedStars.has(nxt) && nxt !== modalIndex) nxt = (nxt + 1) % CONFIG.stars.length;
+  openStar(nxt);
+});
+
+/* tiny sparkle burst (DOM particles, reused by the finale) */
+function burstAt(el, count = 22){
+  if (reducedMotion || !el) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
+  for (let i = 0; i < count; i++){
+    const s = document.createElement("span");
+    s.className = "burst";
+    const colors = ["#F9D78B", "#F0ABFC", "#C4B5FD", "#fff"];
+    s.style.background = colors[i % colors.length];
+    s.style.left = cx + "px"; s.style.top = cy + "px";
+    s.style.position = "fixed"; s.style.zIndex = 120;
+    s.style.boxShadow = `0 0 10px ${s.style.background}`;
+    document.body.appendChild(s);
+    const ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 130;
+    s.animate([
+      { transform: "translate(0,0) scale(1)", opacity: 1 },
+      { transform: `translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist + 40}px) scale(0)`, opacity: 0 },
+    ], { duration: 1100 + Math.random()*700, easing: "cubic-bezier(.22,1,.36,1)" })
+     .finished.then(() => s.remove()).catch(() => s.remove());
+  }
+}
+
+/* ============================================================
+   SECTION 3 · MEMORIES — photo gallery with replace-on-device
+   ============================================================ */
+let replaceTarget = -1;
+(function buildPhotos(){
+  const grid = $("#photoGrid");
+  CONFIG.photos.forEach((ph, i) => {
+    const saved = store.get("paglu_photo_" + i, null);
+    const fig = document.createElement("figure");
+    fig.className = "frame";
+    fig.innerHTML = `
+      <img src="${saved || ph.src}" alt="${ph.caption}" loading="lazy" />
+      <button class="replace-btn" type="button" aria-label="Replace photo ${i+1}">＋ Photo</button>
+      <figcaption class="cap">${ph.caption}<small>${ph.date}</small></figcaption>`;
+    fig.querySelector(".replace-btn").addEventListener("click", () => {
+      replaceTarget = i;
+      $("#photoInput").click();
+    });
+    grid.appendChild(fig);
+  });
+})();
+$("#photoInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file || replaceTarget < 0) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = reader.result;
+    // Downscale to keep localStorage light on her phone
+    const img = new Image();
+    img.onload = () => {
+      const max = 900, scale = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const small = c.toDataURL("image/jpeg", .82);
+      store.set("paglu_photo_" + replaceTarget, small);
+      const frame = $$("#photoGrid .frame")[replaceTarget];
+      if (frame) frame.querySelector("img").src = small;
+    };
+    img.src = dataUrl;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+});
+
+/* ============================================================
+   SECTION 4 · SECRET LETTER — locked until all 7 stars opened
+   The letter text is injected into the DOM only at unlock time.
+   ============================================================ */
+function unlockLetter(scroll){
+  const card = $("#letterCard");
+  if (card.classList.contains("unlocked")) return;
+  card.classList.add("unlocked");
+  $("#lockShackle").setAttribute("d", "M8 10V7a4 4 0 0 1 8 0"); // open shackle
+  $("#letterHeading").textContent = "Your letter is unlocked ✦";
+  $("#letterStatus").textContent = "Seven stars, seven pieces of my heart — and one last thing, only for you.";
+  $("#openLetterWrap").style.display = "block";
+  burstAt(card.querySelector(".lock-icon"), 20);
+  if (scroll && !letterOpened)
+    setTimeout(() => card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" }), 350);
+}
+$("#openLetterBtn").addEventListener("click", () => {
+  if (!openedStars.size || openedStars.size < CONFIG.stars.length) return; // safety
+  const paper = $("#letterPaper");
+  if (!paper.children.length){ // build once, only after unlock
+    CONFIG.letter.forEach(line => {
+      const p = document.createElement("p"); p.textContent = line; paper.appendChild(p);
+    });
+    const sign = document.createElement("p");
+    sign.className = "sign"; sign.textContent = CONFIG.letterSignOff;
+    paper.appendChild(sign);
+  }
+  $("#openLetterWrap").style.display = "none";
+  $("#letterStatus").textContent = "Made only for you, Paglu.";
+  $("#letterBody").classList.add("show");
+  letterOpened = true;
+  store.set("paglu_letter_opened", true);
+  $("#finalBtnWrap").classList.add("show");
+});
+// Returning visitor: restore state silently
+if (openedStars.size === CONFIG.stars.length){
+  unlockLetter(false);
+  if (letterOpened){
+    $("#openLetterBtn").click();
+  }
+}
+
+/* ============================================================
+   SECTION 5 · FINAL SURPRISE — cinematic full-screen reveal
+   ============================================================ */
+const finale = $("#finale");
+function seedFinaleText(){
+  $("#finaleLine1").textContent = CONFIG.finale.line1;
+  $("#finaleLine2").textContent = CONFIG.finale.line2;
+  $("#finaleLine3").textContent = CONFIG.finale.line3;
+  $("#finaleMotto").textContent = CONFIG.finale.motto;
+}
+function showFinale(){
+  seedFinaleText();
+  // restart CSS animations cleanly on replay
+  finale.classList.remove("show"); void finale.offsetWidth;
+  finale.classList.add("show");
+  document.body.style.overflow = "hidden";
+  // sprinkle decorative stars
+  finale.querySelectorAll(".f-star").forEach(s => s.remove());
+  if (!reducedMotion){
+    for (let i = 0; i < 36; i++){
+      const s = document.createElement("span");
+      s.className = "f-star"; s.textContent = "✦";
+      s.style.left = Math.random()*96 + "vw";
+      s.style.top  = Math.random()*94 + "vh";
+      s.style.fontSize = (8 + Math.random()*16) + "px";
+      s.style.animationDelay = (Math.random()*2.5) + "s";
+      s.style.color = ["#fff", "#F9D78B", "#F0ABFC"][i % 3];
+      finale.appendChild(s);
+    }
+    setTimeout(() => burstAt($("#finaleLine2"), 26), 2600);
+  }
+  $("#finaleClose").focus({ preventScroll: true });
+}
+function hideFinale(){
+  finale.classList.remove("show");
+  document.body.style.overflow = "";
+  $("#finalBtn").focus({ preventScroll: true });
+}
+$("#finalBtn").addEventListener("click", showFinale);
+$("#finaleReplay").addEventListener("click", showFinale);
+$("#finaleClose").addEventListener("click", hideFinale);
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && finale.classList.contains("show")) hideFinale();
+});
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, { threshold: .12 });
+$$(".reveal").forEach(el => io.observe(el));
+
+/* Footer motto from config */
+document.querySelector("footer .motto").textContent = CONFIG.motto;
+</script>
+</body>
+</html>
